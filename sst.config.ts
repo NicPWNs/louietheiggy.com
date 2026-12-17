@@ -8,6 +8,7 @@ export default $config({
       home: "aws",
       providers: {
         aws: { region: "us-east-1" },
+        cloudflare: "6.17.0",
       },
     };
   },
@@ -15,6 +16,8 @@ export default $config({
     new sst.aws.Nextjs("MyWeb", {
       domain: {
         name: "louietheiggy.com",
+        // DNS moved to Cloudflare; the old Route 53 zone is gone.
+        dns: sst.cloudflare.dns(),
         redirects: ["www.louietheiggy.com"],
       },
     });
